@@ -24,9 +24,9 @@ O banco relacional (`deliveryhub`) é composto por **7 tabelas** normalizadas:
 
 ### Recursos SQL Implementados
 * **Consultas Analíticas:** Uso de `INNER JOIN`, `LEFT JOIN`, `GROUP BY`, `HAVING` e `ORDER BY` para relatórios de itens por pedido e produtos mais vendidos.
-* **View (`vw_pedidos_detalhados`):** Consolida dados de pedidos, clientes, endereços, entregadores e status de pagamento em uma única consulta.
-* **Function (`calcular_total_pedido`):** Calcula o valor total do pedido somando `quantidade * preco_unitario` na tabela associativa.
-* **Procedure (`finalizar_pedido`):** Valida as regras de negócio (existência de itens e pagamento registrado), atualiza o valor total e o status para `FINALIZADO` e libera o entregador.
+* **View (`VW_RESUMO_PEDIDOS`):** Consolida dados de pedidos, clientes, endereços, entregadores e status de pagamento em uma única consulta.
+* **Function (`FN_CALCULAR_PEDIDO`):** Calcula o valor total do pedido somando `quantidade * preco_unitario` na tabela associativa.
+* **Procedure (`SP_FINALIZA_PEDIDO`):** Valida as regras de negócio (existência de itens e pagamento registrado), atualiza o valor total e o status para `FINALIZADO` e libera o entregador.
 
 ---
 
@@ -73,13 +73,9 @@ git clone [https://github.com/seu-usuario/deliveryhub.git](https://github.com/se
 cd deliveryhub
 Configure o Banco de Dados:
 
-Abra o MySQL Workbench e execute os scripts SQL da pasta /sql na seguinte ordem:
+Abra o MySQL Workbench e execute o script SQL da pasta /sql:
 
-01_ddl_criacao_tabelas.sql
-
-02_views_functions_procedures.sql
-
-03_dml_dados_teste.sql (opcional, para popular o banco)
+script-deliveryhub-1.0
 
 Configure a Conexão JDBC:
 
