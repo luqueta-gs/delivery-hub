@@ -2,24 +2,24 @@ package br.ucsal.deliveryhub.model;
 
 public class Cliente {
     private int idCliente;
-    private String nome;
-    private String telefone;
-    private String email;
+    private String nomeCliente;
+    private String telefoneCliente;
+    private String emailCliente;
 
     public Cliente() {}
 
-    public Cliente(String nome, String telefone, String email) {
-        this.nome = nome;
-        this.telefone = telefone;
-        this.email = email;
+    public Cliente(String nomeCliente, String telefoneCliente, String emailCliente) {
+        this.nomeCliente = nomeCliente;
+        this.telefoneCliente = telefoneCliente;
+        this.emailCliente = emailCliente;
     }
 
     public int getIdCliente() { return idCliente; }
     public void setIdCliente(int idCliente) { this.idCliente = idCliente; }
-    public String getNome() { return nome; }
-    public void setNome(String nome) { this.nome = nome; }
-    public String getTelefone() { return telefone; }
-    public void setTelefone(String telefone) { this.telefone = telefone; }
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
+    public String getNomeCliente() { return nomeCliente; }
+    public void setNomeCliente(String nomeCliente) { this.nomeCliente = nomeCliente; }
+    public String getTelefoneCliente() { return telefoneCliente; }
+    public void setTelefoneCliente(String telefoneCliente) { this.telefoneCliente = telefoneCliente; }
+    public String getEmailCliente() { return emailCliente; }
+    public void setEmailCliente(String emailCliente) { this.emailCliente = emailCliente; }
 }

@@ -9,22 +9,21 @@ import java.util.List;
 public class EnderecoDAO {
 
     public void inserir(Endereco end) {
-        String sql = "INSERT INTO endereco (id_cliente, cep, logradouro, numero, complemento, bairro, cidade, estado, referencia, tipo, principal) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO ENDERECO (LOGRADOURO_ENDERECO, NUMERO_ENDERECO, COMPLEMENTO_ENDERECO, " +
+                "BAIRRO_ENDERECO, CIDADE_ENDERECO, ESTADO_ENDERECO, CEP_ENDERECO, PONTO_REFERENCIA_ENDERECO, ID_CLIENTE) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = ConnectionFactory.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
-            ps.setInt(1, end.getIdCliente());
-            ps.setString(2, end.getCep());
-            ps.setString(3, end.getLogradouro());
-            ps.setString(4, end.getNumero());
-            ps.setString(5, end.getComplemento());
-            ps.setString(6, end.getBairro());
-            ps.setString(7, end.getCidade());
-            ps.setString(8, end.getEstado());
-            ps.setString(9, end.getReferencia());
-            ps.setString(10, end.getTipo());
-            ps.setBoolean(11, end.isPrincipal());
+            ps.setString(1, end.getLogradouroEndereco());
+            ps.setString(2, end.getNumeroEndereco());
+            ps.setString(3, end.getComplementoEndereco());
+            ps.setString(4, end.getBairroEndereco());
+            ps.setString(5, end.getCidadeEndereco());
+            ps.setString(6, end.getEstadoEndereco());
+            ps.setString(7, end.getCepEndereco());
+            ps.setString(8, end.getPontoReferenciaEndereco());
+            ps.setInt(9, end.getIdCliente());
             ps.executeUpdate();
 
             try (ResultSet rs = ps.getGeneratedKeys()) {
@@ -35,62 +34,32 @@ public class EnderecoDAO {
         }
     }
 
-    public Endereco buscarPorId(int idEndereco) {
-        String sql = "SELECT * FROM endereco WHERE id_endereco = ?";
-        try (Connection conn = ConnectionFactory.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
-            ps.setInt(1, idEndereco);
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) return mapearEndereco(rs);
-            }
-            return null;
-        } catch (SQLException e) {
-            throw new RuntimeException("Erro ao buscar endereço: " + e.getMessage(), e);
-        }
-    }
-
     public List<Endereco> listarPorCliente(int idCliente) {
-        String sql = "SELECT * FROM endereco WHERE id_cliente = ?";
+        String sql = "SELECT * FROM ENDERECO WHERE ID_CLIENTE = ?";
         List<Endereco> lista = new ArrayList<>();
         try (Connection conn = ConnectionFactory.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, idCliente);
             try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) lista.add(mapearEndereco(rs));
+                while (rs.next()) {
+                    Endereco e = new Endereco();
+                    e.setIdEndereco(rs.getInt("ID_ENDERECO"));
+                    e.setLogradouroEndereco(rs.getString("LOGRADOURO_ENDERECO"));
+                    e.setNumeroEndereco(rs.getString("NUMERO_ENDERECO"));
+                    e.setComplementoEndereco(rs.getString("COMPLEMENTO_ENDERECO"));
+                    e.setBairroEndereco(rs.getString("BAIRRO_ENDERECO"));
+                    e.setCidadeEndereco(rs.getString("CIDADE_ENDERECO"));
+                    e.setEstadoEndereco(rs.getString("ESTADO_ENDERECO"));
+                    e.setCepEndereco(rs.getString("CEP_ENDERECO"));
+                    e.setPontoReferenciaEndereco(rs.getString("PONTO_REFERENCIA_ENDERECO"));
+                    e.setIdCliente(rs.getInt("ID_CLIENTE"));
+                    lista.add(e);
+                }
             }
             return lista;
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao listar endereços do cliente: " + e.getMessage(), e);
+            throw new RuntimeException("Erro ao listar endereços: " + e.getMessage(), e);
         }
-    }
-
-    public void deletar(int idEndereco) {
-        String sql = "DELETE FROM endereco WHERE id_endereco = ?";
-        try (Connection conn = ConnectionFactory.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, idEndereco);
-            ps.executeUpdate();
-        } catch (SQLException e) {
-            throw new RuntimeException("Erro ao deletar endereço: " + e.getMessage(), e);
-        }
-    }
-
-    private Endereco mapearEndereco(ResultSet rs) throws SQLException {
-        Endereco e = new Endereco();
-        e.setIdEndereco(rs.getInt("id_endereco"));
-        e.setIdCliente(rs.getInt("id_cliente"));
-        e.setCep(rs.getString("cep"));
-        e.setLogradouro(rs.getString("logradouro"));
-        e.setNumero(rs.getString("numero"));
-        e.setComplemento(rs.getString("complemento"));
-        e.setBairro(rs.getString("bairro"));
-        e.setCidade(rs.getString("cidade"));
-        e.setEstado(rs.getString("estado"));
-        e.setReferencia(rs.getString("referencia"));
-        e.setTipo(rs.getString("tipo"));
-        e.setPrincipal(rs.getBoolean("principal"));
-        return e;
     }
 }

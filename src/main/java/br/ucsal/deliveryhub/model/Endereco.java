@@ -2,67 +2,36 @@ package br.ucsal.deliveryhub.model;
 
 public class Endereco {
     private int idEndereco;
+    private String logradouroEndereco;
+    private String numeroEndereco;
+    private String complementoEndereco;
+    private String bairroEndereco;
+    private String cidadeEndereco;
+    private String estadoEndereco;
+    private String cepEndereco;
+    private String pontoReferenciaEndereco;
     private int idCliente;
-    private String cep;
-    private String logradouro;
-    private String numero;
-    private String complemento;
-    private String bairro;
-    private String cidade;
-    private String estado;
-    private String referencia;
-    private String tipo;
-    private boolean principal;
 
     public Endereco() {}
 
     public int getIdEndereco() { return idEndereco; }
-
     public void setIdEndereco(int idEndereco) { this.idEndereco = idEndereco; }
-
+    public String getLogradouroEndereco() { return logradouroEndereco; }
+    public void setLogradouroEndereco(String logradouroEndereco) { this.logradouroEndereco = logradouroEndereco; }
+    public String getNumeroEndereco() { return numeroEndereco; }
+    public void setNumeroEndereco(String numeroEndereco) { this.numeroEndereco = numeroEndereco; }
+    public String getComplementoEndereco() { return complementoEndereco; }
+    public void setComplementoEndereco(String complementoEndereco) { this.complementoEndereco = complementoEndereco; }
+    public String getBairroEndereco() { return bairroEndereco; }
+    public void setBairroEndereco(String bairroEndereco) { this.bairroEndereco = bairroEndereco; }
+    public String getCidadeEndereco() { return cidadeEndereco; }
+    public void setCidadeEndereco(String cidadeEndereco) { this.cidadeEndereco = cidadeEndereco; }
+    public String getEstadoEndereco() { return estadoEndereco; }
+    public void setEstadoEndereco(String estadoEndereco) { this.estadoEndereco = estadoEndereco; }
+    public String getCepEndereco() { return cepEndereco; }
+    public void setCepEndereco(String cepEndereco) { this.cepEndereco = cepEndereco; }
+    public String getPontoReferenciaEndereco() { return pontoReferenciaEndereco; }
+    public void setPontoReferenciaEndereco(String pontoReferenciaEndereco) { this.pontoReferenciaEndereco = pontoReferenciaEndereco; }
     public int getIdCliente() { return idCliente; }
-
     public void setIdCliente(int idCliente) { this.idCliente = idCliente; }
-
-    public String getCep() { return cep; }
-
-    public void setCep(String cep) { this.cep = cep; }
-
-    public String getLogradouro() { return logradouro; }
-
-    public void setLogradouro(String logradouro) { this.logradouro = logradouro; }
-
-    public String getNumero() { return numero; }
-
-    public void setNumero(String numero) {
-        this.numero = numero;
-    }
-
-    public String getComplemento() { return complemento; }
-
-    public void setComplemento(String complemento) { this.complemento = complemento; }
-
-    public String getBairro() { return bairro; }
-
-    public void setBairro(String bairro) { this.bairro = bairro; }
-
-    public String getCidade() { return cidade; }
-
-    public void setCidade(String cidade) { this.cidade = cidade; }
-
-    public String getEstado() { return estado; }
-
-    public void setEstado(String estado) { this.estado = estado; }
-
-    public String getReferencia() { return referencia; }
-
-    public void setReferencia(String referencia) { this.referencia = referencia; }
-
-    public String getTipo() { return tipo; }
-
-    public void setTipo(String tipo) { this.tipo = tipo; }
-
-    public boolean isPrincipal() { return principal; }
-
-    public void setPrincipal(boolean principal) { this.principal = principal; }
 }

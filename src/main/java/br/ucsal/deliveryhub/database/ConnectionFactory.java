@@ -5,15 +5,16 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class ConnectionFactory {
-    private static final String URL = "jdbc:mysql://localhost:3306/deliveryhub?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
+
+    private static final String URL = "jdbc:mysql://localhost:3306/DeliveryHUB?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
     private static final String USER = "root";
     private static final String PASSWORD = "sua_senha";
 
     public static Connection getConnection() {
         try {
             return DriverManager.getConnection(URL, USER, PASSWORD);
-        } catch (SQLException e){
-            throw new RuntimeException("Erro ao conectar ao banco de dados DeliveryHub: " + e.getMessage(), e);
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao conectar ao banco DeliveryHUB: " + e.getMessage(), e);
         }
     }
 }

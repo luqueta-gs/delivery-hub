@@ -30,7 +30,7 @@ public class MenuView {
             System.out.println("7. Atribuir Entregador ao Pedido");
             System.out.println("8. Registrar Pagamento do Pedido");
             System.out.println("9. Finalizar Pedido (Procedure + Function)");
-            System.out.println("10. Listar Pedidos Detalhados (View)");
+            System.out.println("10. Listar Resumo de Pedidos (View)");
             System.out.println("0. Sair");
             System.out.print("Escolha uma opção: ");
 
@@ -60,25 +60,22 @@ public class MenuView {
                 Endereco e = new Endereco();
                 System.out.print("ID do Cliente: ");
                 e.setIdCliente(Integer.parseInt(scanner.nextLine()));
-                System.out.print("CEP: ");
-                e.setCep(scanner.nextLine());
                 System.out.print("Logradouro: ");
-                e.setLogradouro(scanner.nextLine());
+                e.setLogradouroEndereco(scanner.nextLine());
                 System.out.print("Número: ");
-                e.setNumero(scanner.nextLine());
+                e.setNumeroEndereco(scanner.nextLine());
                 System.out.print("Complemento: ");
-                e.setComplemento(scanner.nextLine());
+                e.setComplementoEndereco(scanner.nextLine());
                 System.out.print("Bairro: ");
-                e.setBairro(scanner.nextLine());
+                e.setBairroEndereco(scanner.nextLine());
                 System.out.print("Cidade: ");
-                e.setCidade(scanner.nextLine());
+                e.setCidadeEndereco(scanner.nextLine());
                 System.out.print("Estado (UF): ");
-                e.setEstado(scanner.nextLine());
-                System.out.print("Referência: ");
-                e.setReferencia(scanner.nextLine());
-                System.out.print("Tipo (Casa/Trabalho): ");
-                e.setTipo(scanner.nextLine());
-                e.setPrincipal(true);
+                e.setEstadoEndereco(scanner.nextLine());
+                System.out.print("CEP: ");
+                e.setCepEndereco(scanner.nextLine());
+                System.out.print("Ponto de Referência: ");
+                e.setPontoReferenciaEndereco(scanner.nextLine());
                 enderecoDAO.inserir(e);
                 System.out.println("Endereço cadastrado com ID: " + e.getIdEndereco());
             }
@@ -100,9 +97,9 @@ public class MenuView {
                 String nome = scanner.nextLine();
                 System.out.print("Telefone: ");
                 String tel = scanner.nextLine();
-                System.out.print("Veículo (Moto/Bike): ");
+                System.out.print("Veículo (Moto/Bicicleta): ");
                 String veiculo = scanner.nextLine();
-                Entregador ent = new Entregador(nome, tel, veiculo, "DISPONIVEL");
+                Entregador ent = new Entregador(nome, tel, veiculo, true);
                 entregadorDAO.inserir(ent);
                 System.out.println("Entregador cadastrado com ID: " + ent.getIdEntregador());
             }
@@ -145,11 +142,10 @@ public class MenuView {
             case 9 -> {
                 System.out.print("ID do Pedido para finalizar: ");
                 int idPedido = Integer.parseInt(scanner.nextLine());
-                service.validarAntesDeFinalizar(idPedido);
                 relatorioDAO.finalizarPedidoProcedure(idPedido);
                 System.out.println("Pedido finalizado com sucesso via Procedure!");
             }
-            case 10 -> relatorioDAO.listarPedidosDetalhadosView();
+            case 10 -> relatorioDAO.listarResumoPedidosView();
             case 0 -> System.out.println("Encerrando DeliveryHUB...");
             default -> System.out.println("Opção inválida.");
         }

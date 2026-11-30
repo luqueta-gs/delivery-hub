@@ -8,19 +8,19 @@ import java.util.List;
 
 public class ProdutoDAO {
 
-    public void inserir(Produto produto) {
-        String sql = "INSERT INTO produto (nome, descricao, preco, categoria) VALUES (?, ?, ?, ?)";
+    public void inserir(Produto prod) {
+        String sql = "INSERT INTO PRODUTO (NOME_PRODUTO, DESCRICAO_PRODUTO, PRECO_PRODUTO, CATEGORIA_PRODUTO) VALUES (?, ?, ?, ?)";
         try (Connection conn = ConnectionFactory.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
-            ps.setString(1, produto.getNome());
-            ps.setString(2, produto.getDescricao());
-            ps.setBigDecimal(3, produto.getPreco());
-            ps.setString(4, produto.getCategoria());
+            ps.setString(1, prod.getNomeProduto());
+            ps.setString(2, prod.getDescricaoProduto());
+            ps.setBigDecimal(3, prod.getPrecoProduto());
+            ps.setString(4, prod.getCategoriaProduto());
             ps.executeUpdate();
 
             try (ResultSet rs = ps.getGeneratedKeys()) {
-                if (rs.next()) produto.setIdProduto(rs.getInt(1));
+                if (rs.next()) prod.setIdProduto(rs.getInt(1));
             }
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao inserir produto: " + e.getMessage(), e);
@@ -28,7 +28,7 @@ public class ProdutoDAO {
     }
 
     public Produto buscarPorId(int id) {
-        String sql = "SELECT * FROM produto WHERE id_produto = ?";
+        String sql = "SELECT * FROM PRODUTO WHERE ID_PRODUTO = ?";
         try (Connection conn = ConnectionFactory.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -36,11 +36,11 @@ public class ProdutoDAO {
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     Produto p = new Produto();
-                    p.setIdProduto(rs.getInt("id_produto"));
-                    p.setNome(rs.getString("nome"));
-                    p.setDescricao(rs.getString("descricao"));
-                    p.setPreco(rs.getBigDecimal("preco"));
-                    p.setCategoria(rs.getString("categoria"));
+                    p.setIdProduto(rs.getInt("ID_PRODUTO"));
+                    p.setNomeProduto(rs.getString("NOME_PRODUTO"));
+                    p.setDescricaoProduto(rs.getString("DESCRICAO_PRODUTO"));
+                    p.setPrecoProduto(rs.getBigDecimal("PRECO_PRODUTO"));
+                    p.setCategoriaProduto(rs.getString("CATEGORIA_PRODUTO"));
                     return p;
                 }
             }
@@ -51,7 +51,7 @@ public class ProdutoDAO {
     }
 
     public List<Produto> listarTodos() {
-        String sql = "SELECT * FROM produto";
+        String sql = "SELECT * FROM PRODUTO";
         List<Produto> lista = new ArrayList<>();
         try (Connection conn = ConnectionFactory.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
@@ -59,43 +59,16 @@ public class ProdutoDAO {
 
             while (rs.next()) {
                 Produto p = new Produto();
-                p.setIdProduto(rs.getInt("id_produto"));
-                p.setNome(rs.getString("nome"));
-                p.setDescricao(rs.getString("descricao"));
-                p.setPreco(rs.getBigDecimal("preco"));
-                p.setCategoria(rs.getString("categoria"));
+                p.setIdProduto(rs.getInt("ID_PRODUTO"));
+                p.setNomeProduto(rs.getString("NOME_PRODUTO"));
+                p.setDescricaoProduto(rs.getString("DESCRICAO_PRODUTO"));
+                p.setPrecoProduto(rs.getBigDecimal("PRECO_PRODUTO"));
+                p.setCategoriaProduto(rs.getString("CATEGORIA_PRODUTO"));
                 lista.add(p);
             }
             return lista;
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao listar produtos: " + e.getMessage(), e);
-        }
-    }
-
-    public void atualizar(Produto produto) {
-        String sql = "UPDATE produto SET nome = ?, descricao = ?, preco = ?, categoria = ? WHERE id_produto = ?";
-        try (Connection conn = ConnectionFactory.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
-            ps.setString(1, produto.getNome());
-            ps.setString(2, produto.getDescricao());
-            ps.setBigDecimal(3, produto.getPreco());
-            ps.setString(4, produto.getCategoria());
-            ps.setInt(5, produto.getIdProduto());
-            ps.executeUpdate();
-        } catch (SQLException e) {
-            throw new RuntimeException("Erro ao atualizar produto: " + e.getMessage(), e);
-        }
-    }
-
-    public void deletar(int id) {
-        String sql = "DELETE FROM produto WHERE id_produto = ?";
-        try (Connection conn = ConnectionFactory.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, id);
-            ps.executeUpdate();
-        } catch (SQLException e) {
-            throw new RuntimeException("Erro ao deletar produto: " + e.getMessage(), e);
         }
     }
 }

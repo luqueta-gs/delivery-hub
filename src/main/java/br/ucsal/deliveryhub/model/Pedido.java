@@ -5,68 +5,27 @@ import java.time.LocalDateTime;
 
 public class Pedido {
     private int idPedido;
+    private LocalDateTime dataPedido;
+    private String statusPedido;
+    private BigDecimal valorTotal;
     private int idCliente;
     private int idEndereco;
     private Integer idEntregador;
-    private LocalDateTime dataPedido;
-    private String status;
-    private BigDecimal valorTotal;
 
     public Pedido() {}
 
-    public int getIdPedido() {
-        return idPedido;
-    }
-
-    public void setIdPedido(int idPedido) {
-        this.idPedido = idPedido;
-    }
-
-    public int getIdCliente() {
-        return idCliente;
-    }
-
-    public void setIdCliente(int idCliente) {
-        this.idCliente = idCliente;
-    }
-
-    public int getIdEndereco() {
-        return idEndereco;
-    }
-
-    public void setIdEndereco(int idEndereco) {
-        this.idEndereco = idEndereco;
-    }
-
-    public Integer getIdEntregador() {
-        return idEntregador;
-    }
-
-    public void setIdEntregador(Integer idEntregador) {
-        this.idEntregador = idEntregador;
-    }
-
-    public LocalDateTime getDataPedido() {
-        return dataPedido;
-    }
-
-    public void setDataPedido(LocalDateTime dataPedido) {
-        this.dataPedido = dataPedido;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
-    }
-
-    public BigDecimal getValorTotal() {
-        return valorTotal;
-    }
-
-    public void setValorTotal(BigDecimal valorTotal) {
-        this.valorTotal = valorTotal;
-    }
+    public int getIdPedido() { return idPedido; }
+    public void setIdPedido(int idPedido) { this.idPedido = idPedido; }
+    public LocalDateTime getDataPedido() { return dataPedido; }
+    public void setDataPedido(LocalDateTime dataPedido) { this.dataPedido = dataPedido; }
+    public String getStatusPedido() { return statusPedido; }
+    public void setStatusPedido(String statusPedido) { this.statusPedido = statusPedido; }
+    public BigDecimal getValorTotal() { return valorTotal; }
+    public void setValorTotal(BigDecimal valorTotal) { this.valorTotal = valorTotal; }
+    public int getIdCliente() { return idCliente; }
+    public void setIdCliente(int idCliente) { this.idCliente = idCliente; }
+    public int getIdEndereco() { return idEndereco; }
+    public void setIdEndereco(int idEndereco) { this.idEndereco = idEndereco; }
+    public Integer getIdEntregador() { return idEntregador; }
+    public void setIdEntregador(Integer idEntregador) { this.idEntregador = idEntregador; }
 }

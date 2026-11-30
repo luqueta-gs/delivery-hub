@@ -8,19 +8,20 @@ import java.util.List;
 
 public class EntregadorDAO {
 
-    public void inserir(Entregador entregador) {
-        String sql = "INSERT INTO entregador (nome, telefone, veiculo, status) VALUES (?, ?, ?, ?)";
+    public void inserir(Entregador ent) {
+        String sql = "INSERT INTO ENTREGADOR (NOME_ENTREGADOR, TELEFONE_ENTREGADOR, VEICULO_ENTREGADOR, DISPONIVEL_ENTREGADOR) " +
+                "VALUES (?, ?, ?, ?)";
         try (Connection conn = ConnectionFactory.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
-            ps.setString(1, entregador.getNome());
-            ps.setString(2, entregador.getTelefone());
-            ps.setString(3, entregador.getVeiculo());
-            ps.setString(4, entregador.getStatus());
+            ps.setString(1, ent.getNomeEntregador());
+            ps.setString(2, ent.getTelefoneEntregador());
+            ps.setString(3, ent.getVeiculoEntregador());
+            ps.setBoolean(4, ent.isDisponivelEntregador());
             ps.executeUpdate();
 
             try (ResultSet rs = ps.getGeneratedKeys()) {
-                if (rs.next()) entregador.setIdEntregador(rs.getInt(1));
+                if (rs.next()) ent.setIdEntregador(rs.getInt(1));
             }
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao inserir entregador: " + e.getMessage(), e);
@@ -28,7 +29,7 @@ public class EntregadorDAO {
     }
 
     public Entregador buscarPorId(int id) {
-        String sql = "SELECT * FROM entregador WHERE id_entregador = ?";
+        String sql = "SELECT * FROM ENTREGADOR WHERE ID_ENTREGADOR = ?";
         try (Connection conn = ConnectionFactory.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -36,11 +37,11 @@ public class EntregadorDAO {
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     Entregador ent = new Entregador();
-                    ent.setIdEntregador(rs.getInt("id_entregador"));
-                    ent.setNome(rs.getString("nome"));
-                    ent.setTelefone(rs.getString("telefone"));
-                    ent.setVeiculo(rs.getString("veiculo"));
-                    ent.setStatus(rs.getString("status"));
+                    ent.setIdEntregador(rs.getInt("ID_ENTREGADOR"));
+                    ent.setNomeEntregador(rs.getString("NOME_ENTREGADOR"));
+                    ent.setTelefoneEntregador(rs.getString("TELEFONE_ENTREGADOR"));
+                    ent.setVeiculoEntregador(rs.getString("VEICULO_ENTREGADOR"));
+                    ent.setDisponivelEntregador(rs.getBoolean("DISPONIVEL_ENTREGADOR"));
                     return ent;
                 }
             }
@@ -50,37 +51,15 @@ public class EntregadorDAO {
         }
     }
 
-    public List<Entregador> listarTodos() {
-        String sql = "SELECT * FROM entregador";
-        List<Entregador> lista = new ArrayList<>();
-        try (Connection conn = ConnectionFactory.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-
-            while (rs.next()) {
-                Entregador ent = new Entregador();
-                ent.setIdEntregador(rs.getInt("id_entregador"));
-                ent.setNome(rs.getString("nome"));
-                ent.setTelefone(rs.getString("telefone"));
-                ent.setVeiculo(rs.getString("veiculo"));
-                ent.setStatus(rs.getString("status"));
-                lista.add(ent);
-            }
-            return lista;
-        } catch (SQLException e) {
-            throw new RuntimeException("Erro ao listar entregadores: " + e.getMessage(), e);
-        }
-    }
-
-    public void atualizarStatus(int idEntregador, String novoStatus) {
-        String sql = "UPDATE entregador SET status = ? WHERE id_entregador = ?";
+    public void atualizarDisponibilidade(int idEntregador, boolean disponivel) {
+        String sql = "UPDATE ENTREGADOR SET DISPONIVEL_ENTREGADOR = ? WHERE ID_ENTREGADOR = ?";
         try (Connection conn = ConnectionFactory.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, novoStatus);
+            ps.setBoolean(1, disponivel);
             ps.setInt(2, idEntregador);
             ps.executeUpdate();
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao atualizar status do entregador: " + e.getMessage(), e);
+            throw new RuntimeException("Erro ao atualizar disponibilidade: " + e.getMessage(), e);
         }
     }
 }

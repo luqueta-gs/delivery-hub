@@ -7,12 +7,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ClienteDAO {
+
     public void inserir(Cliente cliente) {
-        String sql = "INSERT INTO cliente (nome, telefone, email) VALUES (?, ?, ?)";
-        try (Connection conn = ConnectionFactory.getConnection(); PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-            ps.setString(1, cliente.getNome());
-            ps.setString(2, cliente.getTelefone());
-            ps.setString(3, cliente.getEmail());
+        String sql = "INSERT INTO CLIENTE (NOME_CLIENTE, TELEFONE_CLIENTE, EMAIL_CLIENTE) VALUES (?, ?, ?)";
+        try (Connection conn = ConnectionFactory.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+
+            ps.setString(1, cliente.getNomeCliente());
+            ps.setString(2, cliente.getTelefoneCliente());
+            ps.setString(3, cliente.getEmailCliente());
             ps.executeUpdate();
 
             try (ResultSet rs = ps.getGeneratedKeys()) {
@@ -24,16 +27,18 @@ public class ClienteDAO {
     }
 
     public Cliente buscarPorId(int id) {
-        String sql = "SELECT * FROM cliente WHERE id_cliente = ?";
-        try (Connection conn = ConnectionFactory.getConnection(); PreparedStatement ps = conn.preparedStatement(sql)) {
+        String sql = "SELECT * FROM CLIENTE WHERE ID_CLIENTE = ?";
+        try (Connection conn = ConnectionFactory.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
-                if(rs.next()) {
+                if (rs.next()) {
                     Cliente c = new Cliente();
-                    c.setIdCliente(rs.getInt("id_cliente"));
-                    c.setNome(rs.getString("nome"));
-                    c.setTelefone(rs.getString("telefone"));
-                    c.setEmail(rs.getStrin("email"));
+                    c.setIdCliente(rs.getInt("ID_CLIENTE"));
+                    c.setNomeCliente(rs.getString("NOME_CLIENTE"));
+                    c.setTelefoneCliente(rs.getString("TELEFONE_CLIENTE"));
+                    c.setEmailCliente(rs.getString("EMAIL_CLIENTE"));
                     return c;
                 }
             }
@@ -44,7 +49,7 @@ public class ClienteDAO {
     }
 
     public List<Cliente> listarTodos() {
-        String sql = "SELECT * FROM cliente";
+        String sql = "SELECT * FROM CLIENTE";
         List<Cliente> lista = new ArrayList<>();
         try (Connection conn = ConnectionFactory.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
@@ -52,42 +57,15 @@ public class ClienteDAO {
 
             while (rs.next()) {
                 Cliente c = new Cliente();
-                c.setIdCliente(rs.getInt("id_cliente"));
-                c.setNome(rs.getString("nome"));
-                c.setTelefone(rs.getString("telefone"));
-                c.setEmail(rs.getString("email"));
+                c.setIdCliente(rs.getInt("ID_CLIENTE"));
+                c.setNomeCliente(rs.getString("NOME_CLIENTE"));
+                c.setTelefoneCliente(rs.getString("TELEFONE_CLIENTE"));
+                c.setEmailCliente(rs.getString("EMAIL_CLIENTE"));
                 lista.add(c);
             }
             return lista;
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao listar clientes: " + e.getMessage(), e);
-        }
-    }
-
-    public void atualizar (Cliente cliente) {
-        String sql = "UPDATE cliente SET nome = ?, telefone = ?, email = ? WHERE id_cliente = ?";
-        try (Connection conn = ConnectionFactory.getConnection();
-        PreparedStatement ps = conn.prepareStatement(sql)) {
-
-            ps.setString(1, cliente.getNome());
-            ps.setString(2, cliente.getTelefone());
-            ps.setString(3, cliente.getEmail());
-            ps.setString(4, cliente.getIdCliente());
-            ps.executeQuery();
-        } catch (SQLException e) {
-            throw new RuntimeException("Erro ao atualizar cliente: " + e.getMessage(), e);
-        }
-    }
-
-    public void deletar(int id) {
-        String sql = "DELETE FROM cliente WHERE id_cliente = ?";
-        try (Connection conn = ConnectionFactory.getConnection();
-        PreparedStatement ps = conn.prepareStatement(sql)) {
-
-            ps.setInt(1, id);
-            ps.executeQuery();
-        } catch (SQLException e) {
-            throw new RuntimeException("Erro ao deletar cliente: " + e.getMessage(), e);
         }
     }
 }
